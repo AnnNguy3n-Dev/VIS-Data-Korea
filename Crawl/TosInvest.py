@@ -43,5 +43,13 @@ class TosInvestClose(Base):
         if len(tmp_lst) > 0:
             total_df = pd.concat(tmp_lst, ignore_index=True, axis=0)
             return total_df
-        
+
         return None
+
+    def get_dividend(self, code):
+        return self.try_requests(
+            method="get",
+            url=f"https://wts-info-api.tossinvest.com/api/v1/stock-infos/dividend/A{code}/years?years=2147483647",
+            data=None,
+            break_condition=lambda r:pd.DataFrame(json.loads(r.content)['result']["histories"])
+        )
