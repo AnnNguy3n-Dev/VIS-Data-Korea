@@ -95,7 +95,7 @@ class DartFss(Base):
         df_Toc = pd.DataFrame(nodes)
 
         stock_info = df_Toc[df_Toc["text"].apply(lambda x: "".join(x.split())).str.endswith("주식의총수등")]
-        assert len(stock_info) == 1
+        assert len(stock_info) == 1, f"Len stock_info: {len(stock_info)}"
 
         _url = node_to_url(stock_info.iloc[0].to_dict())
 
